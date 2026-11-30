@@ -31,4 +31,10 @@ Lawan pembanding: papan blind — skor/rank live TIDAK terlihat (metrics_withhel
 
 ## Submit
 
-- (diisi setelah submit: submission id, claim code, stage, checks, status server)
+- STATUS: BUILD + PUSH SELESAI, SUBMIT MENUNGGU PARENT (top-level agent).
+- Alasan: kit RULES.txt (transcript gate) — subagen TIDAK bundle/submit sendiri; usage rows subagen baru ditulis saat run selesai. Dry-run bundle (`.tmp/bundle-dryrun.log`) menemukan 13 sesi Muse app, 0 usage rows terpasang — bundle sekarang akan DITOLAK di gate transkrip.
+- Yang harus parent lakukan: setelah run ini selesai, jalankan SELECT muse-usage dengan agent_id parent + subagen ini, lalu bundle + check + submit sebelum 05:00 WIB (slot ronde blind 1 berakhir 2026-11-30T22:00:00Z).
+- Subagen agent_id: `d43a551d-4d33-4ab5-961a-c3ccee108c5b`; session file: `~/agents/agent-d43a551d-4d33-4ab5-961a-c3ccee108c5b/sessions/d43a551d-4d33-4ab5-961a-c3ccee108c5b.jsonl`.
+- Bundle flags terverifikasi di dry-run (prompt handed-off diterima, system prompt uploaded): `--repo . --out transcripts.tar.gz --system-prompt ~/workspace/system/system_prompt.md --prompt-file prompt.txt --prompt-origin handed-off --prompt-via "instruksi james 2026-11-29 09:06 WIB sapu bersih semua bounty, via cron makefun-new-bounty-watch" --model muse-spark-1.3 --provider meta` (+ `--muse-usage <file>` dari SELECT). Bila handed-off ditolak saat bundle nyata, pakai `--prompt-origin scheduled`.
+- Perintah submit (setelah check lolos): `node kit/cli/makefun.mjs submit --competition u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731 --repo-url https://github.com/Sidik9991/makefun-donut-duel --commit <sha> --title "Golden 1 kg High-Protein Donuts — 24 rings, 7 g protein each" --bundle transcripts.tar.gz --keypair makefun-keypair.json` (semua via NODE_OPTIONS proxy-patch, output ke .tmp log).
+- Commit live: `9b9f2439b1f0bac324f4c1d7c4cbfdeba87dfd26` (ls-remote == HEAD terverifikasi).
